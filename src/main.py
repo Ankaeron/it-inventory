@@ -1,16 +1,9 @@
 from flask import Flask, jsonify
-from inventory import register_routes
+from inventory import get_db, register_routes
 from auth import register_auth
-import sqlite3
-import os
+from workspace import register_workspace
 
 app = Flask(__name__)
-DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'database', 'db.sqlite')
-
-def get_db():
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    return conn
 
 def init_db():
     with get_db() as conn:
@@ -30,8 +23,7 @@ def init_db():
 init_db()
 register_routes(app)
 register_auth(app)
-
-DB_PATH = os.path.join(os.path.dirname(__file__), '..', 'database', 'db.sqlite')
+register_workspace(app)
 
 @app.route('/')
 def index():

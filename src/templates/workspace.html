@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Реестр компьютерной техники</title>
+<style>
+:root{color-scheme:light;--paper:#f2f4f7;--white:#fff;--ink:#172536;--muted:#506175;--line:#d4dce5;--nav:#14283a;--accent:#09655a;--soft:#dff2ed}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 "Segoe UI",Arial,sans-serif}
+header{background:var(--nav);color:white} header>div,main{max-width:1200px;margin:auto;padding:24px 38px}header>div{display:flex;justify-content:space-between;gap:16px;align-items:center}header strong{font-size:21px}header span{color:#d7e5ef;font-size:14px}
+nav{display:flex;gap:8px;margin-bottom:28px;border-bottom:1px solid var(--line);overflow:auto}button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:7px;padding:9px 14px;background:white;color:var(--ink);white-space:nowrap}button:hover{background:#e9efee}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #357fe1;outline-offset:2px}nav button{border:0;background:none;border-radius:7px 7px 0 0;color:var(--muted)}nav button[aria-current=page]{background:var(--white);color:var(--accent);border-bottom:3px solid var(--accent);font-weight:650}
+h1{font-size:34px;margin:0 0 18px;line-height:1.15}h2{font-size:20px;margin:0 0 12px}.action{background:var(--accent);color:white;border-color:var(--accent);font-weight:650}.action:hover{background:#084f46}.heading,.toolbar{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;flex-wrap:wrap}.toolbar{justify-content:flex-start;margin:0 0 16px}.toolbar input{min-width:265px}input,select{display:block;padding:9px 11px;background:white;border:1px solid #aab9c8;border-radius:6px;color:var(--ink);max-width:100%}
+.summary{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 18px}.summary div,.panel{background:white;border:1px solid var(--line);border-radius:10px}.summary div{padding:12px 16px;color:var(--muted)}.summary b{display:block;font-size:24px;color:var(--ink)}.panel{padding:19px;margin-bottom:16px}.scroll{overflow:auto}.table{padding:0}table{border-collapse:collapse;width:100%;background:white;font-size:15px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line)}th{background:#e9eef4;font-weight:650}tbody tr:last-child td{border:0}.link{border:0;padding:0;color:var(--accent);background:none;text-decoration:underline;text-underline-offset:3px;font-weight:650}.tag{display:inline-block;border-radius:999px;padding:3px 9px;background:var(--soft);color:#12564d;white-space:nowrap;font-size:13px}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:7px 20px}dt{color:var(--muted)}dd{margin:0}form{display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap}label{font-weight:600}label input,label select{margin-top:4px}#feedback{color:var(--accent);font-weight:650;margin:0;min-height:0}#feedback:not(:empty){padding-top:10px}.error{color:#a32f24!important}.table h2{padding:16px 15px 0}footer{margin-top:20px;color:var(--muted);font-size:14px}
+@media(max-width:750px){header>div,main{padding:18px}header>div{align-items:flex-start;flex-direction:column}.summary,.grid{grid-template-columns:1fr}h1{font-size:27px}}
+</style>
+<header><div><strong>Учёт компьютерной техники</strong><span>АРМ оператора учёта</span></div></header>
+<main>
+<nav aria-label="Разделы">
+ <button data-view="registry" aria-current="page">Реестр техники</button>
+ <button data-view="inventory">Инвентаризация</button>
+ <button data-view="reports">Отчёты</button>
+</nav>
+<section id="screen" aria-label="Рабочая область"></section>
+<p id="feedback" role="status"></p>
+<footer>Учётные операции и результаты проверки сохраняются в базе приложения.</footer>
+</main>
+<script src="{{ url_for('static', filename='workspace.js') }}" defer></script>
+</html>
